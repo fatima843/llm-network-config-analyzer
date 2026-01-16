@@ -1,0 +1,229 @@
+{
+  "VE01": {
+    "case_id": "VE01",
+    "expected_issues": [
+      {
+        "tool": "ip_subnet_validate",
+        "type": "invalid_ip",
+        "severity": "high",
+        "evidence_contains": [
+          "300.1.1.1"
+        ]
+      }
+    ]
+  },
+  "VE02": {
+    "case_id": "VE02",
+    "expected_issues": [
+      {
+        "tool": "config_parse_basic",
+        "type": "interface_shutdown",
+        "severity": "high",
+        "evidence_contains": [
+          "GigabitEthernet0/0",
+          "shutdown"
+        ]
+      }
+    ]
+  },
+  "VE03": {
+    "case_id": "VE03",
+    "expected_issues": [
+      {
+        "tool": "static_route_sanity_check",
+        "type": "malformed_route",
+        "severity": "high",
+        "evidence_contains": [
+          "255.0.255.0"
+        ]
+      }
+    ]
+  },
+  "E01": {
+    "case_id": "E01",
+    "expected_issues": [
+      {
+        "tool": "ip_subnet_validate",
+        "type": "duplicate_ip",
+        "severity": "high",
+        "evidence_contains": [
+          "192.168.1.1"
+        ]
+      }
+    ]
+  },
+  "E02": {
+    "case_id": "E02",
+    "expected_issues": [
+      {
+        "tool": "config_parse_basic",
+        "type": "unused_vlan",
+        "severity": "medium",
+        "evidence_contains": [
+          "vlan 30"
+        ]
+      }
+    ]
+  },
+  "E03": {
+    "case_id": "E03",
+    "expected_issues": [
+      {
+        "tool": "static_route_sanity_check",
+        "type": "missing_default_route",
+        "severity": "high",
+        "evidence_contains": [
+          "Vlan99",
+          "Missing: ip route 0.0.0.0"
+        ]
+      }
+    ]
+  },
+  "M01": {
+    "case_id": "M01",
+    "expected_issues": [
+      {
+        "tool": "subnet_overlap_check",
+        "type": "subnet_overlap",
+        "severity": "critical",
+        "evidence_contains": [
+          "192.168.10.0/24",
+          "192.168.10.128/25"
+        ]
+      }
+    ]
+  },
+  "M02": {
+    "case_id": "M02",
+    "expected_issues": [
+      {
+        "tool": "reachability_graph_check",
+        "type": "missing_ip_routing",
+        "severity": "high",
+        "evidence_contains": [
+          "Missing: ip routing"
+        ]
+      }
+    ]
+  },
+  "M03": {
+    "case_id": "M03",
+    "expected_issues": [
+      {
+        "tool": "ospf_consistency_check_basic",
+        "type": "ospf_not_advertised",
+        "severity": "medium",
+        "evidence_contains": [
+          "router ospf 1",
+          "192.168.100.1"
+        ]
+      }
+    ]
+  },
+  "M04": {
+    "case_id": "M04",
+    "expected_issues": [
+      {
+        "tool": "acl_logic_check_basic",
+        "type": "acl_shadowing",
+        "severity": "high",
+        "evidence_contains": [
+          "deny ip any any",
+          "permit ip 10.10.10.0"
+        ]
+      }
+    ]
+  },
+  "H01": {
+    "case_id": "H01",
+    "expected_issues": [
+      {
+        "tool": "reachability_graph_check",
+        "type": "missing_return_route",
+        "severity": "high",
+        "evidence_contains": [
+          "Missing: ip route 192.168.10.0"
+        ]
+      }
+    ]
+  },
+  "H02": {
+    "case_id": "H02",
+    "expected_issues": [
+      {
+        "tool": "acl_logic_check_basic",
+        "type": "return_traffic_blocked",
+        "severity": "high",
+        "evidence_contains": [
+          "deny ip any any"
+        ]
+      }
+    ]
+  },
+  "H03": {
+    "case_id": "H03",
+    "expected_issues": [
+      {
+        "tool": "reachability_graph_check",
+        "type": "vlan_not_allowed_on_trunk",
+        "severity": "high",
+        "evidence_contains": [
+          "allowed vlan 10",
+          "access vlan 20"
+        ]
+      }
+    ]
+  },
+  "VH01": {
+    "case_id": "VH01",
+    "expected_issues": [
+      {
+        "tool": "subnet_overlap_check",
+        "type": "subnet_overlap",
+        "severity": "critical",
+        "evidence_contains": [
+          "192.168.10.0/24",
+          "192.168.10.128/25"
+        ]
+      },
+      {
+        "tool": "static_route_sanity_check",
+        "type": "next_hop_not_connected",
+        "severity": "high",
+        "evidence_contains": [
+          "192.168.99.1"
+        ]
+      },
+      {
+        "tool": "reachability_graph_check",
+        "type": "vlan_not_allowed_on_trunk",
+        "severity": "high",
+        "evidence_contains": [
+          "allowed vlan 10"
+        ]
+      }
+    ]
+  },
+  "VH02": {
+    "case_id": "VH02",
+    "expected_issues": [
+      {
+        "tool": "acl_logic_check_basic",
+        "type": "acl_shadowing",
+        "severity": "high",
+        "evidence_contains": [
+          "deny ip any any",
+          "permit ip 10.10.10.0"
+        ]
+      },
+      {
+        "tool": "reachability_graph_check",
+        "type": "missing_return_route",
+        "severity": "high",
+        "evidence_contains": [
+          "Missing: ip route 10.10.10.0"
+        ]
+      }
+    ]
+  }
+}

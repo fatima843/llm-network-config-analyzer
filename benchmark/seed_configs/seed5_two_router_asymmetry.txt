@@ -1,0 +1,31 @@
+! Seed 5: two-router topology with missing return route (asymmetry)
+! Router 1
+hostname R1
+interface GigabitEthernet0/0
+ description R1-R2 link
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+!
+interface Vlan10
+ description Users
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+!
+ip routing
+ip route 192.168.20.0 255.255.255.0 10.0.12.2
+!
+! Router 2
+hostname R2
+interface GigabitEthernet0/0
+ description R2-R1 link
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+!
+interface Vlan20
+ description Servers
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+!
+ip routing
+! Missing: ip route 192.168.10.0 255.255.255.0 10.0.12.1
+! Objective (for later): VLAN10 should reach VLAN20

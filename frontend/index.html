@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Network Configuration Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1 class="header-title">
+        <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        LLM Network Config Analyzer
+      </h1>
+      <div class="header-actions">
+        <div id="health-status" class="health-status health-loading">
+          <span class="health-dot"></span>
+          <span class="health-text">Checking backend...</span>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Shell -->
+  <div id="app-shell" class="app-shell">
+    <main class="main-container">
+      <section class="input-panel">
+        <h2 class="panel-title">Configuration Input</h2>
+        
+        <div class="form-group">
+          <label for="config-input" class="form-label">
+            Network Configuration <span class="required">*</span>
+          </label>
+          <textarea 
+            id="config-input" 
+            class="form-textarea config-textarea" 
+            placeholder="Paste your network configuration here (router, firewall, switch configs, etc.)..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="objective-input" class="form-label">Objective</label>
+          <input 
+            type="text" 
+            id="objective-input" 
+            class="form-input" 
+            placeholder="e.g., Check for security vulnerabilities..."
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="plaintext-input" class="form-label">Plaintext Context</label>
+          <textarea 
+            id="plaintext-input" 
+            class="form-textarea" 
+            placeholder="Additional context or requirements..."
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group-half">
+            <label for="strategy-select" class="form-label">Analysis Mode</label>
+            <select id="strategy-select" class="form-select">
+              <option value="">Loading strategies...</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-half">
+            <label class="form-label">RAG Enhancement</label>
+            <label class="toggle">
+              <input type="checkbox" id="rag-toggle" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Use RAG</span>
+            </label>
+          </div>
+        </div>
+
+        <button id="analyze-btn" class="analyze-btn" disabled>
+          <span class="btn-text">Analyze Configuration</span>
+          <span class="btn-spinner hidden">
+            <svg class="spinner" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4" stroke-dashoffset="10"/>
+            </svg>
+            Analyzing...
+          </span>
+        </button>
+      </section>
+
+      <section class="results-panel">
+        <h2 class="panel-title">Analysis Results</h2>
+        
+        <div id="results-placeholder" class="results-placeholder">
+          <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6m-6 4h4"/>
+          </svg>
+          <p>Enter a network configuration and click "Analyze" to see results</p>
+        </div>
+
+        <div id="results-error" class="results-error hidden">
+          <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4m0 4h.01"/>
+          </svg>
+          <p id="error-message"></p>
+        </div>
+
+        <div id="results-content" class="results-content hidden">
+          <div class="result-section">
+            <h3 class="result-section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <path d="M14 2v6h6"/>
+                <path d="M16 13H8m8 4H8m2-8H8"/>
+              </svg>
+              Summary
+            </h3>
+            <div id="summary-content" class="summary-content"></div>
+          </div>
+
+          <div class="result-section">
+            <h3 class="result-section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                <path d="M12 9v4m0 4h.01"/>
+              </svg>
+              Issues Found
+            </h3>
+            <div id="issues-content" class="issues-content"></div>
+          </div>
+
+          <div class="collapsible-section" id="tool-evidence-section">
+            <button class="collapsible-header" onclick="toggleCollapsible('tool-evidence')">
+              <span class="collapsible-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                </svg>
+                Tool Evidence
+              </span>
+              <svg class="collapsible-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="collapsible-content" id="tool-evidence-content">
+              <pre id="tool-evidence-json" class="json-block"></pre>
+            </div>
+          </div>
+
+          <div class="collapsible-section" id="parsed-config-section">
+            <button class="collapsible-header" onclick="toggleCollapsible('parsed-config')">
+              <span class="collapsible-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+                </svg>
+                Parsed Configuration
+              </span>
+              <svg class="collapsible-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="collapsible-content" id="parsed-config-content">
+              <pre id="parsed-config-json" class="json-block"></pre>
+            </div>
+          </div>
+
+          <div class="collapsible-section" id="rag-snippets-section">
+            <button class="collapsible-header" onclick="toggleCollapsible('rag-snippets')">
+              <span class="collapsible-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                RAG Snippets
+              </span>
+              <svg class="collapsible-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="collapsible-content" id="rag-snippets-content">
+              <div id="rag-hits-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

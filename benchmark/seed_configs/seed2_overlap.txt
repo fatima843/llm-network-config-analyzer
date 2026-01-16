@@ -1,0 +1,17 @@
+hostname R1
+! Seed 2: overlapping VLAN subnets (SVIs overlap)
+vlan 10
+ name USERS
+vlan 20
+ name SERVERS
+!
+interface Vlan10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+!
+interface Vlan20
+ ip address 192.168.10.129 255.255.255.128
+ no shutdown
+!
+ip routing
+!

@@ -1,0 +1,16 @@
+hostname R1
+! Seed 4: ACL shadowing (deny any any before specific permit)
+ip access-list extended VLAN10_IN
+ deny ip any any
+ permit ip 10.10.10.0 0.0.0.255 10.10.20.0 0.0.0.255
+!
+interface Vlan10
+ ip address 10.10.10.1 255.255.255.0
+ ip access-group VLAN10_IN in
+ no shutdown
+!
+interface Vlan20
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+!
+ip routing
